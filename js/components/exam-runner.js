@@ -30,7 +30,7 @@ class ExamRunner extends HTMLElement {
           </div>
           <div class="exam-meta">
             <span class="chip">${exam.preguntas.length} preguntas</span>
-            <span class="chip">Aprobacion: ${exam.porcentaje}%</span>
+            <span class="chip">Aprobación: ${exam.porcentaje}%</span>
             <exam-timer end="${this.endTime}"></exam-timer>
           </div>
         </header>

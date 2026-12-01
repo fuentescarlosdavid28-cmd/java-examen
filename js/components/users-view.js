@@ -3,7 +3,7 @@ import { getSession } from '../services/auth.js';
 import { escapeHtml } from '../utils/escape.js';
 
 const CARGOS = ['Administrativo', 'Docente'];
-const FIELDS = ['id', 'identificacion', 'nombre', 'email', 'telefono', 'cargo', 'contraseña'];
+const FIELDS = ['id', 'identificacion', 'nombre', 'email', 'telefono', 'cargo', 'password'];
 
 class UsersView extends HTMLElement {
   connectedCallback() {
@@ -15,10 +15,10 @@ class UsersView extends HTMLElement {
           <form class="form card" novalidate>
             <h2 class="form-title">Nuevo usuario</h2>
             <input type="hidden" name="id">
-            <label>Numero de identificacion <input name="identificacion" inputmode="numeric" required></label>
+            <label>Número de identificación <input name="identificacion" inputmode="numeric" required></label>
             <label>Nombre completo <input name="nombre" required></label>
             <label>Correo <input type="email" name="email" required></label>
-            <label>Telefono <input type="tel" name="telefono" required></label>
+            <label>Teléfono <input type="tel" name="telefono" required></label>
             <label>
               Cargo
               <select name="cargo" required>
@@ -26,7 +26,7 @@ class UsersView extends HTMLElement {
                 ${CARGOS.map(c => `<option>${c}</option>`).join('')}
               </select>
             </label>
-            <label>Contrasena <input type="password" name="password" required></label>
+            <label>Contraseña <input type="password" name="password" required></label>
             <p class="error" role="alert" hidden></p>
             <div class="actions">
               <button type="submit" class="btn">Guardar</button>
@@ -37,10 +37,10 @@ class UsersView extends HTMLElement {
             <table class="table">
               <thead>
                 <tr>
-                  <th>Identificacion</th>
+                  <th>Identificación</th>
                   <th>Nombre</th>
                   <th>Correo</th>
-                  <th>Telefono</th>
+                  <th>Teléfono</th>
                   <th>Cargo</th>
                   <th>Acciones</th>
                 </tr>
@@ -126,9 +126,9 @@ class UsersView extends HTMLElement {
     const email = data.email.toLowerCase();
 
     if (FIELDS.some(key => key !== 'id' && !data[key])) return 'Completa todos los campos.';
-    if (!/^\S+@\S+\.\S+$/.test(data.email)) return 'Escribe un correo valido.';
+    if (!/^\S+@\S+\.\S+$/.test(data.email)) return 'Escribe un correo válido.';
     if (users.some(u => u.id !== id && u.email.toLowerCase() === email)) return 'Ya existe un usuario con ese correo.';
-    if (users.some(u => u.id !== id && u.identificacion === data.identificacion)) return 'Ya existe un usuario con esa identificacion.';
+    if (users.some(u => u.id !== id && u.identificacion === data.identificacion)) return 'Ya existe un usuario con esa identificación.';
     return '';
   }
 

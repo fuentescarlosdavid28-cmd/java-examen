@@ -8,10 +8,10 @@ class ResultsView extends HTMLElement {
     this.innerHTML = `
       <section class="view">
         <h1>Resultados</h1>
-        <p class="muted">Notas de los examenes presentados por los estudiantes.</p>
+        <p class="muted">Notas de los exámenes presentados por los estudiantes.</p>
         <div class="filters">
           <label>Examen <select name="examen"></select></label>
-          <label>Estudiante <input type="search" name="buscar" placeholder="Nombre o identificacion"></label>
+          <label>Estudiante <input type="search" name="buscar" placeholder="Nombre o identificación"></label>
         </div>
         <p class="summary muted" aria-live="polite"></p>
         <div class="table-wrap">
@@ -49,7 +49,7 @@ class ResultsView extends HTMLElement {
     this.renderTable();
   }
 
-  // las opciones salen de los resultados, asi aparecen tambien examenes ya eliminados
+  // Las opciones salen de los resultados, así aparecen también exámenes ya eliminados.
   renderOptions() {
     const current = this.select.value;
     const exams = new Map();
@@ -83,7 +83,7 @@ class ResultsView extends HTMLElement {
     if (!results.length) {
       summary.textContent = '';
       tbody.innerHTML = `<tr><td colspan="6" class="muted">${
-        getAll('resultados').length ? 'Ningun resultado coincide con el filtro.' : 'Todavia nadie ha presentado un examen.'
+        getAll('resultados').length ? 'Ningún resultado coincide con el filtro.' : 'Todavía nadie ha presentado un examen.'
       }</td></tr>`;
       return;
     }
@@ -101,7 +101,7 @@ class ResultsView extends HTMLElement {
         <td>${r.porcentaje}%</td>
         <td>
           <span class="${r.aprobado ? 'status-ok' : 'status-fail'}">${r.aprobado ? 'Aprobado' : 'Reprobado'}</span>
-          ${r.porTiempo ? '<br><span class="muted">Se acabo el tiempo</span>' : ''}
+          ${r.porTiempo ? '<br><span class="muted">Se acabó el tiempo</span>' : ''}
         </td>
       </tr>
     `).join('');

@@ -74,7 +74,7 @@ class ExamQuestions extends HTMLElement {
     const list = this.querySelector('.question-list');
 
     if (!preguntas.length) {
-      list.innerHTML = '<li class="muted empty">Este examen aun no tiene preguntas.</li>';
+      list.innerHTML = '<li class="muted empty">Este examen aún no tiene preguntas.</li>';
       return;
     }
 
@@ -139,7 +139,7 @@ class ExamQuestions extends HTMLElement {
       return;
     }
     if (correcta === '') {
-      this.showError('Marca cual es la respuesta correcta.');
+      this.showError('Marca cuál es la respuesta correcta.');
       return;
     }
 

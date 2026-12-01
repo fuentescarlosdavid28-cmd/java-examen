@@ -1,17 +1,18 @@
-# ProyectoAcmeschool_JavaScript_fuentes-carlos
+# Proyecto Acme School - JavaScript
 
-Plataforma web para crear y presentar examenes de la escuela Acme. Esta hecha con HTML, CSS y JavaScript puro, usando Web Components y localStorage.
+Plataforma web para crear y presentar exámenes de la escuela Acme. Está hecha con HTML, CSS y JavaScript puro, usando Web Components y localStorage.
 
 ## Funcionalidades
 
-- **Login:** inicio de sesion con correo y contrasena. Es la entrada a los modulos privados.
-- **Gestion de usuarios (privado):** tabla, formulario y botones para crear, editar y eliminar usuarios. Datos: numero de identificacion, nombre completo, email, telefono, cargo (Administrativo o Docente) y contrasena.
-- **Gestion de examenes (privado):** tabla, formulario y botones para crear, editar y eliminar examenes. Datos: codigo, titulo, tiempo en minutos, porcentaje de aprobacion y descripcion.
+- **Inicio de sesión:** acceso con correo y contraseña a los módulos privados.
+- **Gestión de usuarios (privado):** tabla, formulario y botones para crear, editar y eliminar usuarios. Datos: número de identificación, nombre completo, correo electrónico, teléfono, cargo (Administrativo o Docente) y contraseña.
+- **Gestión de exámenes (privado):** tabla, formulario y botones para crear, editar y eliminar exámenes. Datos: código, asignatura, título, tiempo en minutos, porcentaje de aprobación y descripción.
   - Cada examen tiene preguntas. Cada pregunta tiene dos respuestas y solo una puede estar marcada como correcta.
-- **Resultados (privado):** tabla con los examenes presentados: fecha, estudiante, examen, aciertos, nota y si aprobo. Se puede filtrar por examen y buscar por nombre o identificacion, y muestra un resumen con aprobados, reprobados y promedio.
-- **Resolucion de examenes (publico):**
-  1. Lista de examenes disponibles con titulo, tiempo y porcentaje de aprobacion.
-  2. El estudiante escribe su numero de identificacion y su nombre completo.
+- **Gestión de materias (privado):** tabla, formulario y botones para crear, editar y eliminar materias. Cada examen debe estar asociado a una materia.
+- **Resultados (privado):** tabla con los exámenes presentados: fecha, estudiante, examen, aciertos, nota y aprobación. Permite filtrar por examen y buscar por nombre o identificación, y muestra un resumen con aprobados, reprobados y promedio.
+- **Resolución de exámenes (público):**
+  1. Lista de exámenes disponibles con título, tiempo y porcentaje de aprobación.
+  2. El estudiante escribe su número de identificación y su nombre completo.
   3. Vista del examen con encabezado (titulo, total de preguntas y porcentaje para aprobar), preguntas numeradas, reloj en cuenta regresiva y boton Terminar.
   4. Al terminar, o cuando el reloj llega a 0, se muestra el porcentaje de aciertos y si aprobo o no.
 
@@ -31,7 +32,7 @@ La primera vez que se abre la app, si no hay usuarios guardados, se crea un admi
 |--------|------------|
 | admin@acme.com | admin123 |
 
-> Las contrasenas se guardan en texto plano en localStorage. Esta bien para un proyecto de aprendizaje, pero no es seguro en una aplicacion real.
+> Las contraseñas se guardan en texto plano en localStorage. Esto es válido para un proyecto de aprendizaje, pero no es seguro en una aplicación real.
 
 ## Estructura
 
@@ -67,8 +68,9 @@ js/
 | `#/presentar` | Presentar examen | Publico |
 | `#/login` | Ingresar | Solo sin sesion |
 | `#/usuarios` | Gestion de usuarios | Requiere sesion |
-| `#/examenes` | Gestion de examenes | Requiere sesion |
-| `#/resultados` | Resultados | Requiere sesion |
+| `#/examenes` | Gestión de exámenes | Requiere sesión |
+| `#/asignaturas` | Gestión de materias | Requiere sesión |
+| `#/resultados` | Resultados | Requiere sesión |
 
 ## Datos en localStorage
 

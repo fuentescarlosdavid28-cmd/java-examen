@@ -2,23 +2,29 @@ import { getAll, saveAll, nextId, onChange } from '../services/storage.js';
 import { escapeHtml } from '../utils/escape.js';
 import './exam-questions.js';
 
-const FIELDS = ['id', 'codigo', 'titulo', 'tiempo', 'porcentaje', 'descripcion'];
+const FIELDS = ['id', 'codigo', 'asignaturaId', 'titulo', 'tiempo', 'porcentaje', 'descripcion'];
 
 class ExamsView extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <section class="view">
-        <h1>Examenes</h1>
-        <p class="muted">Crea, edita y elimina los examenes de la plataforma.</p>
+        <h1>Exámenes</h1>
+        <p class="muted">Crea, edita y elimina los exámenes de la plataforma.</p>
         <div class="crud">
           <form class="form card" novalidate>
             <h2 class="form-title">Nuevo examen</h2>
             <input type="hidden" name="id">
-            <label>Codigo <input name="codigo" required></label>
+            <label>Código <input name="codigo" required></label>
+            <label>
+              Materia
+              <select name="asignaturaId" required>
+                <option value="">Selecciona...</option>
+              </select>
+            </label>
             <label>Titulo <input name="titulo" required></label>
             <label>Tiempo (minutos) <input type="number" name="tiempo" min="1" step="1" required></label>
-            <label>Porcentaje de aprobacion <input type="number" name="porcentaje" min="1" max="100" step="1" required></label>
-            <label>Descripcion <textarea name="descripcion" rows="3" required></textarea></label>
+            <label>Porcentaje de aprobación <input type="number" name="porcentaje" min="1" max="100" step="1" required></label>
+            <label>Descripción <textarea name="descripcion" rows="3" required></textarea></label>
             <p class="error" role="alert" hidden></p>
             <div class="actions">
               <button type="submit" class="btn">Guardar</button>
@@ -29,10 +35,11 @@ class ExamsView extends HTMLElement {
             <table class="table">
               <thead>
                 <tr>
-                  <th>Codigo</th>
+                  <th>Código</th>
+                  <th>Materia</th>
                   <th>Titulo</th>
                   <th>Tiempo</th>
-                  <th>Aprobacion</th>
+                  <th>Aprobación</th>
                   <th>Acciones</th>
                 </tr>
               </thead>
@@ -51,11 +58,25 @@ class ExamsView extends HTMLElement {
     this.form.querySelector('[data-cancel]').addEventListener('click', () => this.resetForm());
     this.querySelector('tbody').addEventListener('click', e => this.onTableClick(e));
     this.stopWatching = onChange('examenes', () => this.renderTable());
+    this.stopWatchingAsignaturas = onChange('asignaturas', () => this.renderAsignaturas());
+    this.renderAsignaturas();
     this.renderTable();
   }
 
   disconnectedCallback() {
     this.stopWatching?.();
+    this.stopWatchingAsignaturas?.();
+  }
+
+  renderAsignaturas() {
+    const current = this.form.elements.asignaturaId.value;
+    const asignaturas = getAll('asignaturas').sort((a, b) => a.nombre.localeCompare(b.nombre));
+    this.form.elements.asignaturaId.innerHTML = '<option value="">Selecciona...</option>' + asignaturas.map(asignatura =>
+      `<option value="${asignatura.id}">${escapeHtml(asignatura.nombre)}</option>`
+    ).join('');
+    if (asignaturas.some(asignatura => String(asignatura.id) === current)) {
+      this.form.elements.asignaturaId.value = current;
+    }
   }
 
   renderTable() {
@@ -63,13 +84,15 @@ class ExamsView extends HTMLElement {
     const tbody = this.querySelector('tbody');
 
     if (!exams.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="muted">No hay examenes registrados.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="muted">No hay exámenes registrados.</td></tr>';
       return;
     }
 
+    const asignaturas = getAll('asignaturas');
     tbody.innerHTML = exams.map(ex => `
       <tr>
         <td>${escapeHtml(ex.codigo)}</td>
+        <td>${escapeHtml(asignaturas.find(asignatura => asignatura.id === ex.asignaturaId)?.nombre || 'Sin asignatura')}</td>
         <td>${escapeHtml(ex.titulo)}</td>
         <td>${ex.tiempo} min</td>
         <td>${ex.porcentaje}%</td>
@@ -129,9 +152,9 @@ class ExamsView extends HTMLElement {
     const porcentaje = Number(data.porcentaje);
 
     if (FIELDS.some(key => key !== 'id' && !data[key])) return 'Completa todos los campos.';
-    if (!Number.isInteger(tiempo) || tiempo < 1) return 'El tiempo debe ser un numero entero mayor a 0.';
-    if (!Number.isInteger(porcentaje) || porcentaje < 1 || porcentaje > 100) return 'El porcentaje debe ser un numero entero entre 1 y 100.';
-    if (exams.some(ex => ex.id !== id && ex.codigo.toLowerCase() === data.codigo.toLowerCase())) return 'Ya existe un examen con ese codigo.';
+    if (!Number.isInteger(tiempo) || tiempo < 1) return 'El tiempo debe ser un número entero mayor que 0.';
+    if (!Number.isInteger(porcentaje) || porcentaje < 1 || porcentaje > 100) return 'El porcentaje debe ser un número entero entre 1 y 100.';
+    if (exams.some(ex => ex.id !== id && ex.codigo.toLowerCase() === data.codigo.toLowerCase())) return 'Ya existe un examen con ese código.';
     return '';
   }
 
@@ -148,6 +171,7 @@ class ExamsView extends HTMLElement {
 
     const exam = {
       codigo: data.codigo,
+      asignaturaId: Number(data.asignaturaId),
       titulo: data.titulo,
       tiempo: Number(data.tiempo),
       porcentaje: Number(data.porcentaje),

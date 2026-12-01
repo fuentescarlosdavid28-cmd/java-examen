@@ -6,6 +6,7 @@ import './components/users-view.js';
 import './components/exams-view.js';
 import './components/exam-portal.js';
 import './components/results-view.js';
+import './components/gestion-asignaturas.js';
 
 seedAdmin();
 
@@ -14,6 +15,7 @@ const routes = {
   '#/login': { view: () => '<login-form></login-form>', guest: true },
   '#/usuarios': { view: () => '<users-view></users-view>', private: true },
   '#/examenes': { view: () => '<exams-view></exams-view>', private: true },
+  '#/asignaturas': { view: () => '<gestion-asignaturas></gestion-asignaturas>', private: true },
   '#/resultados': { view: () => '<results-view></results-view>', private: true }
 };
 

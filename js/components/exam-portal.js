@@ -36,7 +36,7 @@ class ExamPortal extends HTMLElement {
       <article class="exam-card">
         <h2>${escapeHtml(ex.titulo)}</h2>
         <p><strong>Tiempo:</strong> ${ex.tiempo} minutos</p>
-        <p><strong>Aprobacion:</strong> ${ex.porcentaje}%</p>
+        <p><strong>Aprobación:</strong> ${ex.porcentaje}%</p>
         <button type="button" class="btn" data-exam="${ex.id}">Presentar</button>
       </article>
     `).join('');
@@ -47,7 +47,7 @@ class ExamPortal extends HTMLElement {
         <p class="muted">Elige el examen que vas a presentar.</p>
         ${exams.length
           ? `<div class="exam-grid">${cards}</div>`
-          : '<p class="empty-state">Por ahora no hay examenes disponibles.</p>'}
+          : '<p class="empty-state">Por ahora no hay exámenes disponibles.</p>'}
       </section>
     `;
 
@@ -67,9 +67,9 @@ class ExamPortal extends HTMLElement {
     this.innerHTML = `
       <section class="view login">
         <h1>${escapeHtml(exam.titulo)}</h1>
-        <p class="muted">Antes de empezar, escribe tus datos. Tus respuestas quedaran asociadas a ellos.</p>
+        <p class="muted">Antes de empezar, escribe tus datos. Tus respuestas quedarán asociadas a ellos.</p>
         <form class="form" novalidate>
-          <label>Numero de identificacion <input name="identificacion" inputmode="numeric" required></label>
+          <label>Número de identificación <input name="identificacion" inputmode="numeric" required></label>
           <label>Nombre completo <input name="nombre" required></label>
           <p class="error" role="alert" hidden></p>
           <div class="actions">
@@ -92,7 +92,7 @@ class ExamPortal extends HTMLElement {
 
       if (!estudiante.identificacion || !estudiante.nombre) {
         const error = this.querySelector('.error');
-        error.textContent = 'Completa tu identificacion y tu nombre.';
+        error.textContent = 'Completa tu identificación y tu nombre.';
         error.hidden = false;
         return;
       }
@@ -128,12 +128,12 @@ class ExamPortal extends HTMLElement {
       <section class="view login result ${nota.aprobado ? 'result-ok' : 'result-fail'}">
         <h1>${escapeHtml(exam.titulo)}</h1>
         <p class="muted">${escapeHtml(estudiante.nombre)} · ${escapeHtml(estudiante.identificacion)}</p>
-        ${porTiempo ? '<p class="chip">Se acabo el tiempo</p>' : ''}
+        ${porTiempo ? '<p class="chip">Se acabó el tiempo</p>' : ''}
         <div class="result-score" aria-label="Porcentaje de aciertos">${nota.porcentaje}%</div>
         <p class="result-message">${nota.aprobado ? '¡Aprobaste el examen!' : 'No aprobaste el examen.'}</p>
         <p>Respuestas correctas: ${nota.correctas} de ${nota.total}</p>
         <p class="muted">Porcentaje para aprobar: ${exam.porcentaje}%</p>
-        <button type="button" class="btn" data-back>Volver a los examenes</button>
+        <button type="button" class="btn" data-back>Volver a los exámenes</button>
       </section>
     `;
 
