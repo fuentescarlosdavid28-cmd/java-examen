@@ -148,5 +148,3 @@ class GestionAsignaturas extends HTMLElement {
     }
   }
     
-          
-
