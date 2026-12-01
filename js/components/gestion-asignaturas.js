@@ -147,4 +147,3 @@ class GestionAsignaturas extends HTMLElement {
       saveAll('asignaturas', materias);
     }
   }
-    
