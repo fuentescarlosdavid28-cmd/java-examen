@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme School - Examenes</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/presentar" class="brand">Acme School</a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#/presentar">Presentar examen</a>
+      <a href="#/usuarios" data-private hidden>Usuarios</a>
+      <a href="#/examenes" data-private hidden>Examenes</a>
+      <a href="#/resultados" data-private hidden>Resultados</a>
+      <a href="#/login" data-guest>Ingresar</a>
+      <button type="button" id="logout" class="menu-btn" data-private hidden>Salir</button>
+    </nav>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
